@@ -123,3 +123,130 @@ textarea{resize:vertical;min-height:76px}
   padding-bottom: 16px;
 }
 @media(max-width:620px){.toolbar{align-items:stretch;flex-direction:column}.toolbar button{width:100%}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.detail-hero{grid-template-columns:1fr}.detail-hero img{height:260px}.site-header{min-height:180px}}
+
+
+/* Режим рулетки */
+.toolbar .search-wrap { min-width: 0; }
+.toolbar #search { width: 100%; }
+.roulette-open { white-space: nowrap; }
+.roulette-view { margin-top: 8px; }
+.roulette-view[hidden] { display: none !important; }
+.roulette-topbar { display:flex; align-items:center; gap:18px; margin-bottom:22px; }
+.roulette-topbar h2 { font:600 2rem "Cormorant Garamond",serif; margin:0; }
+.roulette-layout { display:grid; grid-template-columns:minmax(260px, .85fr) minmax(420px, 1.4fr); gap:22px; align-items:start; }
+.roulette-library,.roulette-stage { min-width:0; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; }
+.roulette-section-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.roulette-section-head h3 { font:600 1.55rem "Cormorant Garamond",serif; margin:0; }
+.roulette-help { color:var(--muted); font-size:.82rem; line-height:1.5; margin:12px 0 16px; }
+.roulette-library-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; max-height:72vh; overflow:auto; padding:2px; }
+.roulette-card { min-width:0; background:var(--panel2); border:1px solid var(--line); border-radius:10px; overflow:hidden; cursor:grab; transition:border-color .15s,opacity .15s; }
+.roulette-card:active { cursor:grabbing; }
+.roulette-card.is-included { border-color:var(--accent); }
+.roulette-card img,.roulette-card .roulette-placeholder { display:block; width:100%; height:112px; object-fit:cover; background:#211d23; }
+.roulette-placeholder { display:grid !important; place-items:center; color:#8b7168; font:2rem "Cormorant Garamond",serif; }
+.roulette-card-name { padding:8px; font-size:.8rem; line-height:1.3; overflow-wrap:anywhere; }
+.roulette-card-state { display:block; color:var(--accent2); font-size:.68rem; margin-top:3px; }
+.roulette-count { color:var(--muted); font-size:.8rem; white-space:nowrap; }
+.roulette-dropzone { border:1px dashed #725448; background:#151318; border-radius:10px; padding:12px; min-height:82px; margin:14px 0 18px; }
+.roulette-dropzone.drag-over { border-color:var(--accent2); background:#211a1b; }
+#roulette-empty { color:var(--muted); font-size:.82rem; text-align:center; margin:12px 4px; }
+.roulette-selected { display:flex; flex-wrap:wrap; gap:7px; }
+.roulette-chip { display:flex; align-items:center; gap:7px; max-width:100%; padding:6px 9px; border-radius:8px; background:#29242b; border:1px solid var(--line); color:var(--text); font-size:.76rem; }
+.roulette-chip button { padding:0 2px; color:var(--muted); background:transparent; font-size:1rem; }
+.wheel-wrap { width:min(100%,520px); margin:0 auto 18px; position:relative; }
+#roulette-wheel { display:block; width:100%; height:auto; filter:drop-shadow(0 8px 18px rgba(0,0,0,.3)); }
+.wheel-pointer { position:absolute; z-index:2; left:50%; top:-7px; transform:translateX(-50%); width:0; height:0; border-left:16px solid transparent; border-right:16px solid transparent; border-top:30px solid var(--accent2); filter:drop-shadow(0 2px 3px #000); }
+.roulette-controls { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.roulette-control { display:flex; flex-direction:column; gap:6px; color:var(--muted); font-size:.78rem; }
+.roulette-control select { width:100%; padding:11px 12px; border-radius:9px; border:1px solid var(--line); background:#151318; color:var(--text); font:inherit; color-scheme:dark; }
+.roulette-spin { grid-column:1/-1; }
+.roulette-result { min-height:28px; text-align:center; color:var(--accent2); font:600 1.2rem "Cormorant Garamond",serif; margin:16px 0 0; }
+body.roulette-mode .site-header,body.roulette-mode .toolbar,body.roulette-mode #notice,body.roulette-mode #character-grid,body.roulette-mode #empty-state { display:none !important; }
+body.roulette-mode .container { margin-top:22px; }
+@media(max-width:850px) {
+  .roulette-layout { grid-template-columns:1fr; }
+  .roulette-library-list { max-height:38vh; }
+  .wheel-wrap { width:min(100%,440px); }
+}
+@media(max-width:620px) {
+  .toolbar { flex-direction:row; flex-wrap:wrap; }
+  .toolbar .search-wrap { flex:1 1 100%; }
+  .toolbar #open-roulette { flex:1; }
+  .toolbar #add-character { flex:1; }
+  .roulette-topbar { flex-wrap:wrap; }
+  .roulette-library,.roulette-stage { padding:13px; }
+  .roulette-library-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+/* Новая группировка по полу и оформление состояния */
+.field select,.roulette-control select{appearance:none;-webkit-appearance:none;background-color:#151318;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px 38px 12px 14px;font:inherit;color-scheme:dark;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23c58a70' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.field select option,.roulette-control select option{background:#211d23;color:#eee9e7}
+.gender-catalog{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.gender-heading{font:600 1.65rem "Cormorant Garamond",serif;color:var(--accent2);border-bottom:1px solid var(--line);padding-bottom:9px;margin:0 0 15px}
+.other-gender-section{grid-column:1/-1}
+.other-gender-section .character-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.roulette-library-actions{display:flex;gap:7px;flex-wrap:wrap}
+.roulette-gender-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.roulette-gender-columns h4{font:600 1.1rem "Cormorant Garamond",serif;color:var(--accent2);margin:0 0 8px}
+.roulette-gender-columns .roulette-library-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:62vh}
+.roulette-other{grid-column:1/-1}
+.roulette-other .roulette-library-list{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+.wheel-center{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:#19171d;border:4px solid #d0a18a;color:#e0b29a;font-weight:700;pointer-events:none;box-shadow:0 2px 12px #0008}
+.roulette-winner{position:absolute;left:50%;bottom:8%;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#19171df2;border:1px solid var(--accent);border-radius:12px;padding:12px 20px;color:var(--accent2);font:600 1.45rem "Cormorant Garamond",serif;white-space:nowrap;transition:opacity .25s,transform .25s;box-shadow:0 8px 30px #0009}
+.roulette-winner.show{opacity:1;transform:translate(-50%,0)}
+.roulette-card.winner-pulse{animation:winnerPulse .65s ease-in-out 3}
+@keyframes winnerPulse{0%,100%{border-color:var(--line);box-shadow:0 0 0 transparent}50%{border-color:var(--accent2);box-shadow:0 0 18px #c58a7080}}
+.roulette-locked{cursor:not-allowed!important;opacity:.72}
+@media(max-width:700px){.gender-catalog{grid-template-columns:1fr}.other-gender-section{grid-column:auto}.roulette-gender-columns{grid-template-columns:1fr}.roulette-other{grid-column:auto}}
+body.roulette-mode .gender-catalog{display:none!important}
+
+
+/* Финальная настройка размеров рулетки */
+@media (min-width: 901px) {
+  .roulette-layout {
+    grid-template-columns: minmax(350px, 1.12fr) minmax(420px, 1.28fr);
+  }
+}
+.roulette-library-actions {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  align-items: center;
+}
+.roulette-library-actions button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 11px;
+  white-space: nowrap;
+  font-size: .82rem;
+}
+.roulette-library-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.roulette-card img,
+.roulette-card .roulette-placeholder {
+  height: 126px;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+}
+.roulette-winner {
+  min-width: min(360px, 88%);
+  max-width: 92%;
+  padding: 15px 34px;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.25;
+}
+@media (max-width: 900px) {
+  .roulette-library-actions button {
+    padding: 9px 10px;
+    font-size: .78rem;
+  }
+}
+@media (max-width: 520px) {
+  .roulette-library-actions {
+    width: 100%;
+  }
+  .roulette-section-head {
+    flex-wrap: wrap;
+  }
+}
